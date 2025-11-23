@@ -1,0 +1,44 @@
+//Spread Operator
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const combined = [...arr1, ...arr2];
+
+console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+//Spread Operator (Object)
+const user = { name: "John", age: 30 };
+const newUser = { ...user, country: "India" };
+
+console.log(newUser); // { name: "John", age: 30, country: "India" }
+
+//Rest Operator (Function Parameters)
+function sumAll(...nums) {
+  return nums.reduce((acc, curr) => acc + curr, 0);
+}
+
+console.log(sumAll(1, 2, 3, 4)); // 10
+
+//Rest Operator (Array Destructuring)
+const arr = [10, 20, 30, 40, 50];
+const [a, b, ...rest] = arr;
+
+console.log(a);    // 10
+console.log(b);    // 20
+console.log(rest); // [30, 40, 50]
+
+//Nested Object Destructuring
+const obj = {
+  name: "Masai",
+  address: {
+    pin: 1234,
+    city: "Bangalore",
+    state: "KA"
+  }
+};
+
+const { address: { pin, city } } = obj;
+
+console.log(pin);  // 1234
+console.log(city); // "Bangalore"
+
+
